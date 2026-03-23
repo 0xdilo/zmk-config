@@ -1,0 +1,98 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+#define DEFAULT 0
+#define LOWER   1
+#define RAISE   2
+#define ADJUST  3
+
+/ {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        tri_layer {
+            if-layers = <LOWER RAISE>;
+            then-layer = <ADJUST>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        //  ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬─────┬─────┬─────┬─────┬─────┐
+        //  │ TAB │  Q  │  W  │  E  │  R  │  T  │   │  Y  │  U  │  I  │  O  │  P  │ BSP │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │ CTL │  A  │  S  │  D  │  F  │  G  │   │  H  │  J  │  K  │  L  │  ;  │  '  │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │ SHF │  Z  │  X  │  C  │  V  │  B  │   │  N  │  M  │  ,  │  .  │  /  │ SHF │
+        //  └─────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┴─────┴─────┘
+        //                    │ GUI │ LWR │ SPC │   │ ENT │ RSE │ ALT │
+        //                    └─────┴─────┴─────┘   └─────┴─────┴─────┘
+        default_layer {
+            bindings = <
+                &kp TAB    &kp Q  &kp W  &kp E     &kp R      &kp T        &kp Y    &kp U      &kp I      &kp O    &kp P     &kp BSPC
+                &kp LCTRL  &kp A  &kp S  &kp D     &kp F      &kp G        &kp H    &kp J      &kp K      &kp L    &kp SEMI  &kp SQT
+                &kp LSHFT  &kp Z  &kp X  &kp C     &kp V      &kp B        &kp N    &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+                                          &kp LGUI  &mo LOWER  &kp SPACE    &kp RET  &mo RAISE  &kp RALT
+            >;
+        };
+
+        //  Numbers on top row, arrows on HJKL (vim-style), ESC, DEL
+        //  ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬─────┬─────┬─────┬─────┬─────┐
+        //  │ ESC │  1  │  2  │  3  │  4  │  5  │   │  6  │  7  │  8  │  9  │  0  │ DEL │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │     │     │     │     │     │     │   │  ←  │  ↓  │  ↑  │  →  │     │     │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │     │     │     │     │     │     │   │ HOM │ PGD │ PGU │ END │     │     │
+        //  └─────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┴─────┴─────┘
+        //                    │     │ *** │     │   │     │     │     │
+        //                    └─────┴─────┴─────┘   └─────┴─────┴─────┘
+        lower_layer {
+            bindings = <
+                &kp ESC    &kp N1  &kp N2  &kp N3    &kp N4  &kp N5       &kp N6    &kp N7     &kp N8     &kp N9     &kp N0  &kp DEL
+                &trans     &trans  &trans  &trans    &trans  &trans       &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &trans  &trans
+                &trans     &trans  &trans  &trans    &trans  &trans       &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &trans  &trans
+                                           &trans    &trans  &trans       &trans    &trans     &trans
+            >;
+        };
+
+        //  Symbols — everything you lost by not having a number row
+        //  ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬─────┬─────┬─────┬─────┬─────┐
+        //  │  `  │  !  │  @  │  #  │  $  │  %  │   │  ^  │  &  │  *  │  (  │  )  │ DEL │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │     │     │     │     │     │     │   │  -  │  =  │  [  │  ]  │  \  │  ~  │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │     │     │     │     │     │     │   │  _  │  +  │  {  │  }  │  |  │     │
+        //  └─────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┴─────┴─────┘
+        //                    │     │     │     │   │     │ *** │     │
+        //                    └─────┴─────┴─────┘   └─────┴─────┴─────┘
+        raise_layer {
+            bindings = <
+                &kp GRAVE  &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT    &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp DEL
+                &trans     &trans    &trans  &trans    &trans    &trans       &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp TILDE
+                &trans     &trans    &trans  &trans    &trans    &trans       &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &trans
+                                             &trans    &trans    &trans       &trans     &trans     &trans
+            >;
+        };
+
+        //  Adjust — hold BOTH thumbs to get here. BT profiles + F-keys
+        //  ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬─────┬─────┬─────┬─────┬─────┐
+        //  │BTCLR│ BT0 │ BT1 │ BT2 │ BT3 │ BT4 │   │     │ F7  │ F8  │ F9  │ F12 │     │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │     │     │     │     │     │     │   │     │ F4  │ F5  │ F6  │ F11 │     │
+        //  ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+        //  │     │     │     │     │     │     │   │     │ F1  │ F2  │ F3  │ F10 │     │
+        //  └─────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┴─────┴─────┘
+        //                    │     │     │     │   │     │     │     │
+        //                    └─────┴─────┴─────┘   └─────┴─────┴─────┘
+        adjust_layer {
+            bindings = <
+                &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &trans  &kp F7  &kp F8  &kp F9  &kp F12  &trans
+                &trans      &trans        &trans        &trans        &trans        &trans          &trans  &kp F4  &kp F5  &kp F6  &kp F11  &trans
+                &trans      &trans        &trans        &trans        &trans        &trans          &trans  &kp F1  &kp F2  &kp F3  &kp F10  &trans
+                                                        &trans        &trans        &trans          &trans  &trans  &trans
+            >;
+        };
+    };
+};
